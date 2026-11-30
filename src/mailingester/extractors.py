@@ -70,6 +70,16 @@ class MalawiExtractor(Extractor):
         return [self.prepare_attachment(email, item) for item in email.attachments]
 
 
+class ZimbabweExtractor(Extractor):
+
+    def extract(self, email: Email) -> list[Content]:
+        return [
+            self.prepare_attachment(email, item)
+            for item in email.attachments
+            if is_pdf(item)
+        ]
+
+
 def convert_line_endings(text: str):
     return text.replace("\r\n", "\n")
 
