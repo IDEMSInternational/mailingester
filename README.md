@@ -78,23 +78,24 @@ Contructor arguments:
 
 ## Extractors
 
-The extractors key is a list of objects that define the extractors to use. Each extractor is defined by an object with two keys.
+The extractors key is a list of objects that define the extractors to use. Each extractor is defined by an object with two top-level keys.
 
 - `name`: Python class of the extractor, e.g. `mailingester.extractors.ZambiaExtractor`
 - `args`: object containing keyword arguments to pass to the constructor of the extractor class
+  - `allowed`: list of sender email addresses - a match of any with the sender of an email will indicate that this extractor should be used
+  - `path_prefix`: path under which attachments will be stored i.e., `{path_prefix}/{date}/{filename}`
 
 ### mailingester.extractors.MalawiExtractor
 
-Contructor arguments:
-
-- `allowed`: list of sender email addresses - a match of any with the sender of an email will indicate that this extractor should be used
-- `path_prefix`: path under which attachments will be stored
+Extracts all attachments from emails.
 
 ### mailingester.extractors.ZambiaExtractor
 
-Contructor arguments:
+Prefers to extract all PDF attachments. If no attachments exist, will attempt to extract HTML from emails.
 
-- `allowed`: list of sender email addresses - a match of any with the sender of an email will indicate that this extractor should be used
+### mailingester.extractors.ZimbabweExtractor
+
+Extracts all PDF attachments only.
 
 
 [config.json]: config.json
